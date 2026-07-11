@@ -2,7 +2,6 @@
   "env": {
     "NEXT_PUBLIC_SUPABASE_URL": "https://jdatwxcxfxkwsmjkcabw.supabase.co",
     "NEXT_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_X2ZvIqOIUn9zEimTuPbOkA_WSav19xF",
-    "SUPABASE_SERVICE_ROLE_KEY": "",
     "VITE_SUPABASE_URL": "https://jdatwxcxfxkwsmjkcabw.supabase.co",
     "VITE_SUPABASE_ANON_KEY": "sb_publishable_X2ZvIqOIUn9zEimTuPbOkA_WSav19xF",
     "VITE_GOOGLE_CLIENT_ID": "1065078894672-rmp5kp8vfjns5rn9kp5psfp16g691043.apps.googleusercontent.com",
