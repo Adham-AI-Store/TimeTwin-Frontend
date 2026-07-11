@@ -1,86 +1,118 @@
-import { useState } from "react";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
-import { sendMessage } from "./services/chat";
 import "./App.css";
+import "./index.css";
 
 function App() {
-  const [message, setMessage] = useState("");
-  const [reply, setReply] = useState("");
-
-  async function handleSend() {
-    if (!message.trim()) return;
-
-    setReply("Thinking...");
-
-    try {
-      const result = await sendMessage(message);
-      console.log(result);
-
-      setReply(result.response || result.error || "No response");
-    } catch (err) {
-      console.error(err);
-      setReply("Error connecting to backend.");
-    }
-  }
-
   return (
-    <div
-      style={{
-        maxWidth: "900px",
-        margin: "40px auto",
-        padding: "20px",
-        fontFamily: "Arial, sans-serif",
-      }}
-    >
-      <h1>TimeTwin AI</h1>
+    <div className="min-h-screen bg-slate-950 text-white">
+      <header className="p-6 flex justify-between items-center">
+        <h1 className="text-2xl font-bold">TimeTwin AI</h1>
 
-      <textarea
-        rows={6}
-        value={message}
-        onChange={(e) => setMessage(e.target.value)}
-        placeholder="Ask me anything..."
-        style={{
-          width: "100%",
-          padding: "12px",
-          fontSize: "16px",
-          borderRadius: "8px",
-          marginBottom: "15px",
-        }}
-      />
+        <nav className="flex gap-6 text-sm">
+          <span>Home</span>
+          <span>Dashboard</span>
+          <span>AI Simulation</span>
+          <span>AI Assistant</span>
+          <span>Pricing</span>
+          <span>FAQ</span>
+          <span>Contact</span>
+        </nav>
 
-      <button
-        onClick={handleSend}
-        style={{
-          padding: "10px 20px",
-          fontSize: "16px",
-          cursor: "pointer",
-          borderRadius: "8px",
-        }}
-      >
-        Send
-      </button>
+        <button className="btn-primary">
+          Start free
+        </button>
+      </header>
 
-      <hr style={{ margin: "25px 0" }} />
+      <main className="px-8 py-20">
 
-      <h2>AI Response</h2>
+        <section className="text-center max-w-4xl mx-auto">
+          <h2 className="text-5xl font-bold mb-6">
+            Your AI twin for compounding time, focus, and outcomes.
+          </h2>
 
-      <div
-  style={{
-    padding: "20px",
-    border: "1px solid #ddd",
-    borderRadius: "10px",
-    backgroundColor: "#ffffff",
-    color: "#000000",
-    minHeight: "200px",
-    lineHeight: "1.7",
-    overflowWrap: "break-word",
-  }}
->
-        <ReactMarkdown remarkPlugins={[remarkGfm]}>
-          {reply}
-        </ReactMarkdown>
-      </div>
+          <p className="text-slate-300 text-lg">
+            TimeTwin AI learns your energy, habits, meetings, goals,
+            and study patterns to simulate better schedules and
+            automate high-leverage productivity decisions.
+          </p>
+
+          <div className="mt-8 flex justify-center gap-4">
+            <button className="btn-primary">
+              Launch dashboard
+            </button>
+
+            <button className="px-5 py-3 rounded-full border border-white/20">
+              Watch AI simulation
+            </button>
+          </div>
+        </section>
+
+
+        <section className="grid md:grid-cols-3 gap-6 mt-20">
+
+          <div className="glass-card">
+            <h3 className="text-3xl font-bold">42.8h</h3>
+            <p>Focus hours protected</p>
+          </div>
+
+          <div className="glass-card">
+            <h3 className="text-3xl font-bold">87%</h3>
+            <p>Goals completed</p>
+          </div>
+
+          <div className="glass-card">
+            <h3 className="text-3xl font-bold">31%</h3>
+            <p>Meeting load reduced</p>
+          </div>
+
+        </section>
+
+
+        <section className="mt-20">
+
+          <h2 className="text-3xl font-bold mb-8 text-center">
+            Everything your future self needs to win the week
+          </h2>
+
+          <div className="grid md:grid-cols-4 gap-5">
+
+            {[
+              "Twin simulations",
+              "Goal & study tracking",
+              "Calendar intelligence",
+              "Executive analytics",
+            ].map((item) => (
+              <div className="glass-card" key={item}>
+                <h3 className="font-bold">{item}</h3>
+                <p className="text-sm mt-3 text-slate-300">
+                  Enterprise-grade workflows and AI-powered decisions.
+                </p>
+              </div>
+            ))}
+
+          </div>
+
+        </section>
+
+
+        <section className="mt-20 glass-card text-center">
+
+          <h2 className="text-3xl font-bold">
+            Build a week your future self would choose.
+          </h2>
+
+          <p className="mt-4 text-slate-300">
+            Bring AI planning, analytics, chat, reports,
+            and behavior design into one premium productivity platform.
+          </p>
+
+          <button className="btn-primary mt-6">
+            Open TimeTwin
+          </button>
+
+        </section>
+
+
+      </main>
     </div>
   );
 }
